@@ -5,11 +5,6 @@ export const PIECES = [
   { slug: "collar-barra", camera: { azimuth: 35, elevation: 20 } },
 ] as const;
 
-export const DETAILS = [
-  { image: "detalle-camiseta", width: 1100, height: 1000 },
-  { image: "detalle-etiqueta", width: 1280, height: 720 },
-  { image: "detalle-moleteado", width: 1280, height: 720 },
-] as const;
-
 export type PieceSlug = (typeof PIECES)[number]["slug"];
-export type DetailImage = (typeof DETAILS)[number]["image"];
+
+export const REPOSITORY_URL = "https://github.com/9hrld3/power-dragon-showcase";

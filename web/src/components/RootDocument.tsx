@@ -19,11 +19,12 @@ export function siteMetadata({ site }: Messages): Metadata {
 
 /** Shared by the root layout of each language, so <html lang> is always right. */
 export function RootDocument({ messages, children }: { messages: Messages; children: ReactNode }) {
+  const { lang, pieces, viewer } = messages;
   return (
     <html lang={messages.lang} className={display.variable}>
       <body>
         <DemoBanner text={messages.site.demoBanner} />
-        <MessagesProvider messages={messages}>{children}</MessagesProvider>
+        <MessagesProvider messages={{ lang, pieces, viewer }}>{children}</MessagesProvider>
       </body>
     </html>
   );

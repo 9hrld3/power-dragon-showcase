@@ -2,18 +2,37 @@ import type { Messages } from "./messages";
 
 export const es: Messages = {
   lang: "es-EC",
-  otherLocale: { href: "/en", label: "English", lang: "en" },
+  otherLocale: { href: "/en/case", label: "English", lang: "en" },
   site: {
-    title: "Power Dragon Ecuador · Vitrina 3D",
-    description: "Equipo de powerlifting Power Dragon en 3D: gira cada pieza y acércate a la costura.",
+    title: "Power Dragon Ecuador · Cómo se hizo el showroom 3D",
+    description: "Caso de estudio: un showroom 3D de equipo de powerlifting que se recorre desde el celular.",
     demoBanner: "Demostración: sin pedidos ni ventas reales.",
     brandAlt: "Power Dragon",
   },
   hero: {
-    title: "Bajo la barra",
-    intro: "Rodilleras, cinturón, muñequeras y camiseta, puestos como se usan. Gira al levantador y acércate.",
-    alt: "Maniquí de powerlifter con camiseta del dragón, cinturón, muñequeras y rodilleras, con la barra en la espalda",
-    action: "Ver las piezas",
+    title: "Una tienda a la que se entra",
+    intro: "Showroom 3D para el equipo de powerlifting Power Dragon en Ecuador. Se recorre desde el navegador del celular, sin instalar nada.",
+    alt: "Recorrido por el showroom: el levantador hace una sentadilla, se enciende la sala y la cámara pasa por las zonas",
+    action: "Entrar al showroom",
+    href: "/",
+  },
+  challenge: {
+    title: "El reto",
+    text: "El tejido, la costura y el acero se pierden en una foto pequeña. Había que mostrarlos de cerca y con la identidad de la marca, en un archivo que un celular pueda descargar.",
+  },
+  versions: {
+    title: "De un visor a una sala",
+    items: [
+      { image: "showroom-v1", caption: "v1. Piezas sueltas para girar. Mostraba el producto, no la tienda." },
+      { image: "showroom-v2", caption: "v2. Primera sala con cuatro zonas y el maniquí como menú." },
+      { image: "showroom-v3", caption: "v3. El levantador recibe en plena sentadilla y la luz sube con él." },
+      { image: "showroom-v4", caption: "v4. Identidad de marca: puerta lunar, laca, oro y un dragón que cruza la tienda." },
+    ],
+  },
+  sleeve: {
+    title: "Tres intentos de rodillera",
+    text: "La primera quedó gris y lavada. La segunda se fue a negro: no se leían el tejido ni los pliegues y no pasó la revisión. La tercera recuperó la tela con mejor luz y textura.",
+    alt: (version: number) => `Rodillera, versión ${version}`,
   },
   pieces: {
     title: "Pieza por pieza",
@@ -45,31 +64,19 @@ export const es: Messages = {
       },
     },
   },
-  details: {
-    title: "De cerca",
-    items: {
-      "detalle-camiseta": {
-        caption: "Camiseta del dragón y cinturón de palanca",
-        alt: "Torso del maniquí con la camiseta del dragón y el cinturón de palanca",
-      },
-      "detalle-etiqueta": {
-        caption: "Etiqueta de la rodillera",
-        alt: "Etiqueta cosida con el logo de Power Dragon sobre la rodillera",
-      },
-      "detalle-moleteado": { caption: "Moleteado de la barra", alt: "Moleteado en rombo del eje de la barra" },
-    },
-  },
   process: {
     title: "Cómo está hecho",
     steps: [
-      { name: "Blender", text: "Cada pieza se genera con un script de Python, así que cualquier medida se corrige y se vuelve a exportar." },
-      { name: "glTF", text: "Meshopt y WebP reducen los cinco modelos de 3,3 MB a 0,6 MB en total." },
-      { name: "Web", text: "Next.js y React Three Fiber. El 3D carga al llegar a él; sin WebGL o con ahorro de datos queda la imagen." },
+      { name: "Blender", text: "Cada producto se genera con un script de Python: si cambia una medida, se corrige y se vuelve a exportar." },
+      { name: "Sala", text: "Se construye con código en Three.js: columnas, faroles, dragón y luces. El levantador se mueve entre ocho poses calculadas en el navegador." },
+      { name: "Peso", text: "Los modelos del showroom suman 2,4 MB. Los del visor de esta página bajaron de 2,4 a 0,4 MB con Meshopt y WebP." },
+      { name: "Celular", text: "Si el teléfono va lento, la sala baja sus reflejos y su resolución. Sin animaciones si la persona las tiene desactivadas." },
     ],
   },
   footer: {
     rights:
       "Power Dragon y su logotipo pertenecen a sus titulares y se usan con autorización. Código y modelos: todos los derechos reservados.",
+    source: "Código en GitHub",
     credit: "Diseño y desarrollo: HRLD CORP",
   },
   viewer: {

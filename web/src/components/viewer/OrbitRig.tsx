@@ -9,8 +9,6 @@ export interface InitialCamera {
   azimuth: number;
   /** Degrees above the horizon. */
   elevation: number;
-  /** Above 1 starts closer than the full fit; for wide models such as a bar. */
-  zoom?: number;
 }
 
 const FIT_MARGIN = 1.12;
@@ -40,7 +38,7 @@ export function OrbitRig({ fit, initialCamera, autoRotate }: OrbitRigProps) {
   const camera = useThree((state) => state.camera);
   const aspect = useThree((state) => state.size.width / state.size.height);
   const invalidate = useThree((state) => state.invalidate);
-  const { azimuth, elevation, zoom = 1 } = initialCamera;
+  const { azimuth, elevation } = initialCamera;
 
   const verticalHalfFov = MathUtils.degToRad((camera as PerspectiveCamera).fov / 2);
   const halfFov = Math.min(verticalHalfFov, Math.atan(Math.tan(verticalHalfFov) * aspect));
@@ -48,14 +46,14 @@ export function OrbitRig({ fit, initialCamera, autoRotate }: OrbitRigProps) {
 
   useLayoutEffect(() => {
     camera.position.setFromSphericalCoords(
-      fitDistance / zoom,
+      fitDistance,
       MathUtils.degToRad(90 - elevation),
       MathUtils.degToRad(azimuth),
     );
     camera.lookAt(0, 0, 0);
     controls.current?.update();
     invalidate();
-  }, [camera, fitDistance, azimuth, elevation, zoom, invalidate]);
+  }, [camera, fitDistance, azimuth, elevation, invalidate]);
 
   // Runs before the controls update (priority -1), so the zoom limit follows
   // the silhouette: close enough to see a seam, never through the surface.

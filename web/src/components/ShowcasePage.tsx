@@ -1,61 +1,75 @@
 import Image from "next/image";
-import { PieceExplorer } from "./PieceExplorer";
-import { ProductViewer } from "./viewer/ProductViewer";
 import type { Messages } from "@/content/messages";
-import { DETAILS } from "@/content/showcase";
+import { REPOSITORY_URL } from "@/content/showcase";
+import { PieceExplorer } from "./PieceExplorer";
+import { TourVideo } from "./TourVideo";
 import styles from "./showcase-page.module.css";
 
+const SLEEVE_VERSIONS = [1, 2, 3];
+
 export function ShowcasePage({ messages }: { messages: Messages }) {
+  const { site, otherLocale, hero, challenge, versions, sleeve, pieces, process, footer } = messages;
   return (
     <>
       <header className={styles.header}>
-        <Image src="/brand/wordmark.webp" alt={messages.site.brandAlt} width={563} height={102} priority unoptimized />
-        <a href={messages.otherLocale.href} hrefLang={messages.otherLocale.lang} lang={messages.otherLocale.lang}>
-          {messages.otherLocale.label}
+        <Image src="/brand/wordmark.webp" alt={site.brandAlt} width={563} height={102} priority unoptimized />
+        <a href={otherLocale.href} hrefLang={otherLocale.lang} lang={otherLocale.lang}>
+          {otherLocale.label}
         </a>
       </header>
       <main>
         <section className={styles.hero}>
           <div className={styles.heroText}>
-            <h1>{messages.hero.title}</h1>
-            <p>{messages.hero.intro}</p>
-            <a href="#piezas">{messages.hero.action}</a>
+            <h1>{hero.title}</h1>
+            <p>{hero.intro}</p>
+            <a href={hero.href}>{hero.action}</a>
           </div>
-          <ProductViewer
-            modelUrl="/models/maniqui.glb"
-            posterUrl="/posters/maniqui.webp"
-            alt={messages.hero.alt}
-            initialCamera={{ azimuth: 24, elevation: 4, zoom: 1.5 }}
-          />
-        </section>
-
-        <section id="piezas" className={styles.section}>
-          <h2>{messages.pieces.title}</h2>
-          <PieceExplorer />
+          <TourVideo label={hero.alt} />
         </section>
 
         <section className={styles.section}>
-          <h2>{messages.details.title}</h2>
-          <div className={styles.details}>
-            {DETAILS.map((detail) => (
-              <figure key={detail.image}>
-                <Image
-                  src={`/posters/${detail.image}.webp`}
-                  alt={messages.details.items[detail.image].alt}
-                  width={detail.width}
-                  height={detail.height}
-                  unoptimized
-                />
-                <figcaption>{messages.details.items[detail.image].caption}</figcaption>
+          <h2>{challenge.title}</h2>
+          <p className={styles.lead}>{challenge.text}</p>
+        </section>
+
+        <section className={styles.section}>
+          <h2>{versions.title}</h2>
+          <div className={styles.versions}>
+            {versions.items.map((item) => (
+              <figure key={item.image}>
+                <Image src={`/case/${item.image}.webp`} alt="" width={960} height={600} unoptimized />
+                <figcaption>{item.caption}</figcaption>
               </figure>
             ))}
           </div>
         </section>
 
         <section className={styles.section}>
-          <h2>{messages.process.title}</h2>
+          <h2>{sleeve.title}</h2>
+          <p className={styles.lead}>{sleeve.text}</p>
+          <div className={styles.sleeves}>
+            {SLEEVE_VERSIONS.map((version) => (
+              <Image
+                key={version}
+                src={`/case/rodillera-v${version}.webp`}
+                alt={sleeve.alt(version)}
+                width={600}
+                height={600}
+                unoptimized
+              />
+            ))}
+          </div>
+        </section>
+
+        <section className={styles.section}>
+          <h2>{pieces.title}</h2>
+          <PieceExplorer />
+        </section>
+
+        <section className={styles.section}>
+          <h2>{process.title}</h2>
           <dl className={styles.process}>
-            {messages.process.steps.map((step) => (
+            {process.steps.map((step) => (
               <div key={step.name}>
                 <dt>{step.name}</dt>
                 <dd>{step.text}</dd>
@@ -65,8 +79,9 @@ export function ShowcasePage({ messages }: { messages: Messages }) {
         </section>
       </main>
       <footer className={styles.footer}>
-        <p>{messages.footer.credit}</p>
-        <p>{messages.footer.rights}</p>
+        <a href={REPOSITORY_URL}>{footer.source}</a>
+        <p>{footer.credit}</p>
+        <p>{footer.rights}</p>
       </footer>
     </>
   );

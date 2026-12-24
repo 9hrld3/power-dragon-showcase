@@ -49,7 +49,7 @@
 }
 
 .hero h1 {
-  font-size: clamp(4rem, 11vw, 8.5rem);
+  font-size: clamp(3.5rem, 8vw, 6.5rem);
 }
 
 .heroText p {
@@ -72,7 +72,6 @@
 
 .section {
   padding-block: 3rem;
-  scroll-margin-top: 1rem;
 }
 
 .section h2 {
@@ -80,26 +79,42 @@
   font-size: clamp(2.5rem, 6vw, 4rem);
 }
 
-.details {
+.lead {
+  max-width: 60ch;
+  font-size: 1.125rem;
+}
+
+.versions {
   display: grid;
   gap: 1.5rem;
 }
 
-.details figure {
+.versions figure {
   display: grid;
   gap: 0.5rem;
   align-content: start;
   margin: 0;
 }
 
-.details img {
+.versions figcaption {
+  max-width: 48ch;
+  color: var(--muted);
+}
+
+.hero video,
+.versions img,
+.sleeves img {
+  display: block;
   width: 100%;
   height: auto;
   border-radius: 0.75rem;
 }
 
-.details figcaption {
-  color: var(--muted);
+.sleeves {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: clamp(0.5rem, 2vw, 1.5rem);
+  margin-top: 1.5rem;
 }
 
 .process {
@@ -133,22 +148,27 @@
   font-size: 0.875rem;
 }
 
+.footer a {
+  justify-self: start;
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  color: var(--text);
+}
+
 .footer p {
   max-width: 70ch;
 }
 
 @media (min-width: 56rem) {
   .hero {
+    align-items: center;
     grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
     gap: 3rem;
   }
 
-  .details {
+  .versions {
     grid-template-columns: 1fr 1fr;
-  }
-
-  .details figure:first-child {
-    grid-row: span 2;
   }
 
   .process div {

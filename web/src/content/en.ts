@@ -2,18 +2,37 @@ import type { Messages } from "./messages";
 
 export const en: Messages = {
   lang: "en",
-  otherLocale: { href: "/", label: "Español", lang: "es" },
+  otherLocale: { href: "/caso", label: "Español", lang: "es" },
   site: {
-    title: "Power Dragon Ecuador · 3D Showcase",
-    description: "Power Dragon powerlifting gear in 3D: turn each piece and get close to the stitching.",
+    title: "Power Dragon Ecuador · How the 3D showroom was made",
+    description: "Case study: a 3D showroom for powerlifting gear that you walk through on your phone.",
     demoBanner: "Demo: no real orders or sales.",
     brandAlt: "Power Dragon",
   },
   hero: {
-    title: "Under the bar",
-    intro: "Knee sleeves, belt, wrist wraps and T-shirt, worn the way they are used. Turn the lifter and get closer.",
-    alt: "Powerlifter mannequin wearing the dragon T-shirt, belt, wrist wraps and knee sleeves, with the bar on its back",
-    action: "See the pieces",
+    title: "A store you walk into",
+    intro: "3D showroom for Power Dragon powerlifting gear in Ecuador. It runs in the phone browser, with nothing to install.",
+    alt: "Tour of the showroom: the lifter squats, the room lights up and the camera moves through the zones",
+    action: "Enter the showroom",
+    href: "/en",
+  },
+  challenge: {
+    title: "The challenge",
+    text: "Knit, stitching and steel get lost in a small photo. They had to be seen up close, with the brand's identity, in a file a phone can download.",
+  },
+  versions: {
+    title: "From a viewer to a room",
+    items: [
+      { image: "showroom-v1", caption: "v1. Single pieces to turn. It showed the product, not the store." },
+      { image: "showroom-v2", caption: "v2. First room with four zones and the mannequin as the menu." },
+      { image: "showroom-v3", caption: "v3. The lifter greets you mid-squat and the light rises with the lift." },
+      { image: "showroom-v4", caption: "v4. Brand identity: moon gate, lacquer, gold and a dragon that crosses the store." },
+    ],
+  },
+  sleeve: {
+    title: "Three tries at a knee sleeve",
+    text: "The first came out gray and washed out. The second went black: the knit and folds could not be read, and it failed review. The third brought the fabric back with better light and texture.",
+    alt: (version: number) => `Knee sleeve, version ${version}`,
   },
   pieces: {
     title: "Piece by piece",
@@ -45,31 +64,19 @@ export const en: Messages = {
       },
     },
   },
-  details: {
-    title: "Up close",
-    items: {
-      "detalle-camiseta": {
-        caption: "Dragon T-shirt and lever belt",
-        alt: "Mannequin torso with the dragon T-shirt and the lever belt",
-      },
-      "detalle-etiqueta": {
-        caption: "Knee sleeve label",
-        alt: "Label with the Power Dragon logo sewn on the knee sleeve",
-      },
-      "detalle-moleteado": { caption: "Bar knurling", alt: "Diamond knurling on the bar shaft" },
-    },
-  },
   process: {
     title: "How it is made",
     steps: [
-      { name: "Blender", text: "A Python script generates each piece, so any measurement can be corrected and exported again." },
-      { name: "glTF", text: "Meshopt and WebP take the five models from 3.3 MB down to 0.6 MB in total." },
-      { name: "Web", text: "Next.js and React Three Fiber. The 3D loads when you reach it; without WebGL or with data saving on, the image stays." },
+      { name: "Blender", text: "A Python script generates each product: when a measurement changes, it is corrected and exported again." },
+      { name: "Room", text: "Built in code with Three.js: columns, lanterns, dragon and lights. The lifter moves between eight poses computed in the browser." },
+      { name: "Weight", text: "The showroom models add up to 2.4 MB. The ones in this page's viewer went from 2.4 to 0.4 MB with Meshopt and WebP." },
+      { name: "Phone", text: "If the phone struggles, the room lowers its reflections and resolution. No animations for people who have them turned off." },
     ],
   },
   footer: {
     rights:
       "Power Dragon and its logo belong to their owners and are used with authorization. Code and models: all rights reserved.",
+    source: "Code on GitHub",
     credit: "Design and development: HRLD CORP",
   },
   viewer: {

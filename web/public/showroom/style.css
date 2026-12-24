@@ -1,0 +1,57 @@
+:root{color-scheme:dark;--bg:#080607;--card:#140f10ee;--ink:#f6efe2;--soft:#cbbfae;--line:#7d6233;--red:#de3230;--gold:#e6bd6a}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html,body{height:100%}
+body{margin:0;overflow:hidden;background:var(--bg);color:var(--ink);font:16px/1.45 "Barlow",system-ui,sans-serif}
+h1,h2,p{margin:0}
+h1,h2,#where,#nav button{font-family:"Saira Condensed","Barlow",system-ui,sans-serif}
+button{min-height:44px;padding:4px 14px;border:1px solid var(--line);border-radius:8px;background:#1d1617;color:inherit;font:600 16px/1.1 "Barlow",system-ui,sans-serif;cursor:pointer}
+:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+#view,#marks{position:fixed;inset:0}
+#view canvas{display:block;width:100%;height:100%;touch-action:none;cursor:grab}
+#view canvas:active{cursor:grabbing}
+#marks{pointer-events:none;overflow:hidden}
+#view::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(120% 80% at 50% 48%,#0000 55%,#000a)}
+#skip{position:fixed;right:16px;bottom:20px;display:none;background:var(--card)}
+body.film #skip{display:block}
+body.film #nav,body.film .bar,body.film #marks{visibility:hidden}
+#replay{margin-top:18px;width:100%}
+.mark{position:absolute;left:0;top:0;display:flex;align-items:center;gap:2px;min-height:44px;margin:-22px 0 0 -22px;padding:0;border:0;background:none;pointer-events:auto;white-space:nowrap;text-shadow:0 1px 4px #000,0 0 10px #000}
+.mark i{flex:none;width:44px;height:44px;display:grid;place-items:center}
+.mark i::after{content:"";width:14px;height:14px;border-radius:50%;background:var(--red);border:2px solid var(--gold);box-shadow:0 0 0 6px #de323055}
+.mark.left{flex-direction:row-reverse}
+header{position:fixed;inset:0 0 auto;pointer-events:none}
+#demo{background:var(--red);color:#fff;text-align:center;font-weight:600;font-size:13px;padding:4px 12px}
+.bar{background:linear-gradient(#080607d9,#08060700);display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 16px}
+.bar button{pointer-events:auto;background:var(--card)}
+#where{font-size:26px;color:var(--gold);line-height:1;text-shadow:0 1px 8px #000}
+#nav{position:fixed;inset:auto 0 0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;padding:10px 12px 14px;max-width:720px;margin:auto}
+#nav button{min-height:52px;padding:4px;font-size:17px;background:var(--card)}
+#nav [aria-current]{background:var(--red);border-color:var(--gold);color:#fff}
+#sheet{position:fixed;inset:auto 0 0;background:#140f10f5;border-radius:16px 16px 0 0;padding:12px 16px 16px;display:grid;gap:10px}
+.head{display:flex;justify-content:space-between;align-items:center;gap:12px}
+h2{color:var(--gold);font-size:28px;line-height:1.05}
+#sheet p{color:var(--soft)}
+#s-points{display:flex;flex-wrap:wrap;gap:8px}
+#s-points [aria-pressed=true]{background:var(--red);border-color:var(--gold);color:#fff}
+dialog{width:min(520px,calc(100vw - 24px));max-height:82dvh;overflow:auto;border:1px solid var(--line);border-radius:16px;background:#140f10;color:var(--ink);padding:16px}
+dialog::backdrop{background:#000a}
+#l-body h3{margin:16px 0 6px;font-size:16px;color:var(--soft);font-weight:600}
+#l-body button{display:flex;justify-content:space-between;align-items:center;gap:12px;width:100%;margin-top:6px;text-align:left}
+#l-body small{color:var(--soft);font-weight:400;font-size:14px}
+#intro{position:fixed;inset:auto 0 0;padding:90px 20px 16px;display:grid;justify-items:center;text-align:center;gap:10px;background:linear-gradient(#08060700,#080607ea 45%);transition:opacity .4s}
+#intro.out{opacity:0;pointer-events:none}
+#intro h1{line-height:0}
+#intro h1 img{width:min(320px,78vw);height:auto}
+.tag{font:600 18px/1 "Saira Condensed",system-ui,sans-serif;letter-spacing:.28em;text-indent:.28em;text-transform:uppercase;color:var(--gold)}
+#enter{min-height:56px;min-width:240px;font-size:19px;background:var(--red);border-color:var(--red);color:#fff}
+#enter:disabled{background:#1d1617;border-color:var(--line);cursor:progress}
+#hint{color:var(--soft);font-size:14px}
+.links{display:flex;gap:24px}
+.links a{display:inline-flex;align-items:center;min-height:44px;color:var(--ink)}
+body.intro #nav,body.intro .bar,body.intro #marks{visibility:hidden}
+@media(min-width:900px){
+  #sheet{inset:auto 24px 24px auto;width:360px;border-radius:16px;padding:20px}
+  #nav{padding-bottom:24px}
+}
+@media(prefers-reduced-motion:reduce){#intro{transition:none}}

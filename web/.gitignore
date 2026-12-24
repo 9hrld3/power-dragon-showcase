@@ -1,2 +1,4 @@
 next-env.d.ts
 *.tsbuildinfo
+# Copied from node_modules by scripts/copy-three.mjs
+public/showroom/vendor/

@@ -1,12 +1,15 @@
 import type { ViewerFailure } from "@/components/viewer/ViewerCanvas";
-import type { DetailImage, PieceSlug } from "./showcase";
+import type { PieceSlug } from "./showcase";
 
 /** Every locale must provide the same texts. */
 export interface Messages {
   lang: string;
   otherLocale: { href: string; label: string; lang: string };
   site: { title: string; description: string; demoBanner: string; brandAlt: string };
-  hero: { title: string; intro: string; alt: string; action: string };
+  hero: { title: string; intro: string; alt: string; action: string; href: string };
+  challenge: { title: string; text: string };
+  versions: { title: string; items: { image: string; caption: string }[] };
+  sleeve: { title: string; text: string; alt: (version: number) => string };
   pieces: {
     title: string;
     choose: string;
@@ -16,9 +19,8 @@ export interface Messages {
     pending: string;
     items: Record<PieceSlug, { name: string; note: string; alt: string }>;
   };
-  details: { title: string; items: Record<DetailImage, { caption: string; alt: string }> };
   process: { title: string; steps: { name: string; text: string }[] };
-  footer: { rights: string; credit: string };
+  footer: { rights: string; source: string; credit: string };
   viewer: {
     open: string;
     close: string;
