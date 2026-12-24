@@ -77,7 +77,8 @@ export const en: Messages = {
     rights:
       "Power Dragon and its logo belong to their owners and are used with authorization. Code and models: all rights reserved.",
     source: "Code on GitHub",
-    credit: "Design and development: HRLD CORP",
+    credit: "HRLD CORP - Harold Charro López",
+    flagAlt: "Flag of Ecuador",
   },
   viewer: {
     open: "View in 3D",

@@ -80,8 +80,11 @@ export function ShowcasePage({ messages }: { messages: Messages }) {
       </main>
       <footer className={styles.footer}>
         <a href={REPOSITORY_URL}>{footer.source}</a>
-        <p>{footer.credit}</p>
         <p>{footer.rights}</p>
+        <p className={styles.credit}>
+          <Image src="/brand/ecuador.svg" alt={footer.flagAlt} width={32} height={24} unoptimized />
+          {footer.credit}
+        </p>
       </footer>
     </>
   );

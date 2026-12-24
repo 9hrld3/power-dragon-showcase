@@ -160,6 +160,21 @@
   max-width: 70ch;
 }
 
+.footer .credit {
+  display: flex;
+  align-items: center;
+  gap: 0.625rem;
+  margin-top: 1rem;
+  color: var(--text);
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.credit img {
+  flex: none;
+  border-radius: 2px;
+}
+
 @media (min-width: 56rem) {
   .hero {
     align-items: center;

@@ -58,7 +58,7 @@ Abre `http://localhost:3000`.
 ### Derechos
 Power Dragon y su logotipo pertenecen a sus titulares y se usan con autorización. Este repositorio no tiene licencia abierta: código, modelos e imágenes, todos los derechos reservados.
 
-Diseño y desarrollo: **HRLD CORP**
+<img src="web/public/brand/ecuador.svg" alt="Bandera de Ecuador" width="28" height="21" align="center"> **HRLD CORP - Harold Charro López**
 
 ---
 
@@ -116,4 +116,4 @@ Open `http://localhost:3000/en`.
 ### Rights
 Power Dragon and its logo belong to their owners and are used with authorization. This repository has no open license: code, models and images, all rights reserved.
 
-Design and development: **HRLD CORP**
+<img src="web/public/brand/ecuador.svg" alt="Flag of Ecuador" width="28" height="21" align="center"> **HRLD CORP - Harold Charro López**

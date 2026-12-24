@@ -48,6 +48,8 @@ dialog::backdrop{background:#000a}
 #enter:disabled{background:#1d1617;border-color:var(--line);cursor:progress}
 #hint{color:var(--soft);font-size:14px}
 .links{display:flex;gap:24px}
+.credit{display:flex;align-items:center;gap:10px;font-size:14px;font-weight:600}
+.credit img{flex:none;border-radius:2px}
 .links a{display:inline-flex;align-items:center;min-height:44px;color:var(--ink)}
 body.intro #nav,body.intro .bar,body.intro #marks{visibility:hidden}
 @media(min-width:900px){

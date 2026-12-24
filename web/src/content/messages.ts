@@ -20,7 +20,7 @@ export interface Messages {
     items: Record<PieceSlug, { name: string; note: string; alt: string }>;
   };
   process: { title: string; steps: { name: string; text: string }[] };
-  footer: { rights: string; source: string; credit: string };
+  footer: { rights: string; source: string; credit: string; flagAlt: string };
   viewer: {
     open: string;
     close: string;
