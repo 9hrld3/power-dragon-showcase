@@ -1,0 +1,60 @@
+.viewer {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.frame {
+  position: relative;
+  width: 100%;
+  /* Leaves page area around the model, so one-finger scrolling always works. */
+  height: min(100vw, 65svh);
+  overflow: hidden;
+  border-radius: 0.75rem;
+  background: #1b1c1e;
+}
+
+.canvas {
+  position: absolute;
+  inset: 0;
+  cursor: grab;
+}
+
+.canvas:active {
+  cursor: grabbing;
+}
+
+.poster {
+  object-fit: contain;
+}
+
+.progress {
+  position: absolute;
+  inset: auto 1rem 1rem;
+  display: grid;
+  gap: 0.35rem;
+  padding: 0.6rem 0.75rem;
+  border-radius: 0.5rem;
+  background: rgb(0 0 0 / 0.75);
+  font-size: 0.875rem;
+}
+
+.progress progress {
+  width: 100%;
+  accent-color: var(--accent);
+}
+
+.message:empty {
+  display: none;
+}
+
+.button {
+  min-height: 2.75rem;
+  padding: 0.5rem 1rem;
+  border: 1px solid var(--line);
+  border-radius: 0.5rem;
+  background: var(--surface);
+  color: inherit;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}

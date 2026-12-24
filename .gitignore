@@ -1,0 +1,33 @@
+# Dependencias y build
+node_modules/
+.next/
+out/
+dist/
+.vercel/
+
+# Secretos (nunca commitear)
+.env
+.env.*
+!.env.example
+
+# Sistema / editores
+.DS_Store
+Thumbs.db
+.vscode/
+*.log
+
+# Python
+__pycache__/
+*.pyc
+
+# Blender: respaldos y renders pesados
+*.blend1
+*.blend2
+assets/blender/**/*.blend
+assets/blender/**/renders/
+assets/exports/*.glb
+!assets/exports/.gitkeep
+
+# Renders de revisión y videos (se regeneran)
+assets/references/_previews/
+assets/posters/*.mp4

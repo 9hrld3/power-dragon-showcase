@@ -1,0 +1,34 @@
+:root {
+  color-scheme: dark;
+  --background: #121314;
+  --surface: #1f2123;
+  --line: #6b7076;
+  --text: #f2efe9;
+  --muted: #b9b6b0;
+  --accent: #de3230; /* provisional, sampled from the PNG wordmark */
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--background);
+  color: var(--text);
+  font-family: system-ui, sans-serif;
+  line-height: 1.5;
+}
+
+h1,
+h2,
+p {
+  margin: 0;
+}
+
+:focus-visible {
+  outline: 3px solid var(--text);
+  outline-offset: 2px;
+}

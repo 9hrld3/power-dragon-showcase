@@ -1,0 +1,7 @@
+.banner {
+  padding: 0.5rem 1rem;
+  border-bottom: 2px solid var(--accent);
+  background: var(--surface);
+  font-size: 0.875rem;
+  text-align: center;
+}
